@@ -9,6 +9,13 @@
             compatible = "wlf,wm8960";
             reg = <0x1a>;
             #sound-dai-cells = <0>;
+            /*
+             * The HAT drives MCLK from its own 24 MHz crystal; the SoC
+             * MCLK pin is not wired. The codec is I2S slave and the
+             * machine driver supplies no sysclk, so let the codec
+             * derive SYSCLK via its PLL from this fixed input.
+             */
+            wlf,mclk-frequency = <24000000>;
             status = "okay";
         };
     };
